@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>ATP AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #26334b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #42baff;
+  letter-spacing: 2px;
+}
+
+.status {
+  color: #42e6a4;
+  font-size: 12px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 32px;
+  margin-top: 35px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9ba9c2;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  background: radial-gradient(circle, #164e82, #101a36);
+  border: 2px solid #42baff;
+  box-shadow: 0 0 35px #168bff55;
+}
+
+.chat {
+  height: 300px;
+  overflow-y: auto;
+  background: #101a2c;
+  border: 1px solid #263b59;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.message {
+  padding: 12px 14px;
+  border-radius: 13px;
+  margin: 10px 0;
+  line-height: 1.5;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+
+.ai {
+  background: #1c3453;
+  margin-right: auto;
+}
+
+.user {
+  background: #075b9c;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #36506f;
+  background: #111c30;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  background: #0789e8;
+  color: white;
+  padding: 13px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .7;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: #172944;
+  border: 1px solid #315277;
+}
+
+footer {
+  text-align: center;
+  color: #75859e;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ATP AI</div>
+  <div class="status">● ONLINE</div>
+</header>
+
+<main>
+
+  <h1>Hello, I'm ATP AI</h1>
+
+  <p class="subtitle">
+    Your Personal Artificial Intelligence Assistant
+  </p>
+
+  <div class="avatar">✦</div>
+
+  <div class="chat" id="chat">
+    <div class="message ai">
+      Hello! I am ATP AI. Your personal assistant.
+      How can I help you today?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input
+      id="userInput"
+      type="text"
+      placeholder="Ask ATP AI anything..."
+    >
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="speakLast()">🔊 Speak</button>
+    <button onclick="clearChat()">🗑 Clear Chat</button>
+  </div>
+
+</main>
+
+<footer>
+  ATP AI © 2026 | Personal AI Assistant
+</footer>
+
+<script>
+let lastAnswer = "Hello! I am ATP AI. How can I help you?";
+
+function addMessage(text, type) {
+  const chat = document.getElementById("chat");
+  const message = document.createElement("div");
+
+  message.className = "message " + type;
+  message.textContent = text;
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getAnswer(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes("hello") || q.includes("hi")) {
+    return "Hello! Welcome back. I am ATP AI, your personal assistant!";
+  }
+
+  if (q.includes("your name")) {
+    return "My name is ATP AI. I am your personal AI assistant.";
+  }
+
+  if (q.includes("how are you")) {
+    return "I am doing great! Ready to help you.";
+  }
+
+  if (q.includes("who made you")) {
+    return "I was created as the ATP AI personal assistant project.";
+  }
+
+  if (q.includes("time")) {
+    return "Your current device time is " +
+      new Date().toLocaleTimeString();
+  }
+
+  if (q.includes("date")) {
+    return "Today's date is " +
+      new Date().toLocaleDateString();
+  }
+
+  return "I am ATP AI. I received your message: " +
+    question +
+    ". My AI brain is currently in demo mode. A real AI model will be connected in our next development stage.";
+}
+
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+  input.value = "";
+
+  lastAnswer = getAnswer(question);
+
+  addMessage(lastAnswer, "ai");
+}
+
+function speakLast() {
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(lastAnswer);
+  speech.lang = "en-US";
+  speech.rate = 0.95;
+  speech.pitch = 1.1;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const femaleVoice = voices.find(v =>
+    /female|samantha|zira|karen|victoria/i.test(v.name)
+  );
+
+  if (femaleVoice) {
+    speech.voice = femaleVoice;
+  }
+
+  window.speechSynthesis.speak(speech);
+}
+
+function clearChat() {
+  document.getElementById("chat").innerHTML = "";
+  lastAnswer = "Chat cleared. How can I help you?";
+  addMessage(lastAnswer, "ai");
+}
+
+document.getElementById("userInput")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
